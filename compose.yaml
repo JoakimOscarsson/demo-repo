@@ -1,0 +1,26 @@
+# A small demo app for labctl's first real Compose deployment (milestone 1, step M1.5).
+#
+# One service. It needs one secret, DEMO_PASSWORD, which labctl delivers into the app's
+# protected environment file. Deploy it with:
+#   "secrets": {"DEMO_PASSWORD": "secret:app/demo/password"}
+# The page at / asks for user "demo" and that password; /healthz answers without one.
+
+services:
+  web:
+    image: python:3.13-alpine
+    command: ["python", "/app/server.py"]
+    working_dir: /app
+    volumes:
+      - ./app:/app:ro
+    ports:
+      - "127.0.0.1:8088:8080"
+    user: "65534:65534"
+    read_only: true
+    cap_drop: [ALL]
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
