@@ -22,7 +22,7 @@ PAGE = """<!doctype html>
 <html><head><meta charset="utf-8"><title>labctl demo</title>
 <style>body{{font-family:system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem}}</style>
 </head><body>
-<h1>It works</h1>
+<h1>It works (v2)</h1>
 <p>Deployed by labctl. The password you just typed reached this app as a secret
 reference; no agent saw its value.</p>
 <p>Container <code>{host}</code>, started {started}.</p>
