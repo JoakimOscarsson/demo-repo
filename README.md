@@ -20,3 +20,10 @@ A small app for testing labctl deployments: one Compose service, one secret.
    `curl -u demo http://127.0.0.1:8088/` opens the page with your password.
 
 Expect one finding if `python` is not among your admitted image sources.
+
+## uptime-kuma-config
+
+An OpenTofu module that configures Uptime Kuma through labctl (`tofu.apply`), with the
+provider `registry.opentofu.org/breml/uptimekuma` 0.7.0. `.terraform.lock.hcl` holds the
+provider's checksums for `linux_amd64`, as `tofu providers lock` wrote them; labctl
+writes its own lock file from the admitted provider and does not read this one.
